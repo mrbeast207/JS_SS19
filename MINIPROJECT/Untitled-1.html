@@ -1,0 +1,201 @@
+ <!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Quản lý danh bạ</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 20px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+}
+
+h1 {
+  text-align: center;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/* form */
+.form {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.form input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.btn-add {
+  background: blue;
+  color: white;
+}
+
+.btn-edit {
+  background: orange;
+  color: white;
+}
+
+.btn-delete {
+  background: red;
+  color: white;
+}
+
+/* table */
+table {
+  width: 100%;
+  background: white;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: center;
+}
+
+th {
+  background: #667eea;
+  color: white;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Quản lý danh bạ</h1>
+
+  <!-- FORM -->
+  <div class="form">
+    <input id="name" placeholder="Nhập tên">
+    <input id="phone" placeholder="Nhập số điện thoại">
+    <input id="email" placeholder="Nhập email">
+    <button class="btn-add" onclick="saveContact()">Lưu</button>
+  </div>
+
+  <!-- TABLE -->
+  <table>
+    <thead>
+      <tr>
+        <th>STT</th>
+        <th>Tên</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+</div>
+
+<script>
+let contacts = [
+  {name: "Nguyễn Văn An", phone: "0901234567", email: "a@gmail.com"},
+  {name: "Trần Thị Bình", phone: "0912345678", email: "b@gmail.com"},
+  {name: "Lê Văn Cường", phone: "0923456789", email: "c@gmail.com"}
+];
+
+let editIndex = -1;
+
+// hiển thị
+function render() {
+  let html = "";
+  for (let i = 0; i < contacts.length; i++) {
+    html += `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${contacts[i].name}</td>
+        <td>${contacts[i].phone}</td>
+        <td>${contacts[i].email}</td>
+        <td>
+          <button class="btn-edit" onclick="editContact(${i})">Sửa</button>
+          <button class="btn-delete" onclick="deleteContact(${i})">Xóa</button>
+        </td>
+      </tr>
+    `;
+  }
+  document.getElementById("list").innerHTML = html;
+}
+
+// thêm hoặc sửa
+function saveContact() {
+  let name = document.getElementById("name").value;
+  let phone = document.getElementById("phone").value;
+  let email = document.getElementById("email").value;
+
+  if (name === "" || phone === "" || email === "") {
+    alert("Nhập đầy đủ thông tin!");
+    return;
+  }
+
+  if (editIndex === -1) {
+    // thêm
+    contacts.push({name, phone, email});
+  } else {
+    // sửa
+    contacts[editIndex] = {name, phone, email};
+    editIndex = -1;
+  }
+
+  clearForm();
+  render();
+}
+
+// xóa
+function deleteContact(index) {
+  if (confirm("Bạn có chắc muốn xóa không?")) {
+    contacts.splice(index, 1);
+    render();
+  }
+}
+
+// đổ dữ liệu lên form để sửa
+function editContact(index) {
+  document.getElementById("name").value = contacts[index].name;
+  document.getElementById("phone").value = contacts[index].phone;
+  document.getElementById("email").value = contacts[index].email;
+
+  editIndex = index;
+}
+
+// clear form
+function clearForm() {
+  document.getElementById("name").value = "";
+  document.getElementById("phone").value = "";
+  document.getElementById("email").value = "";
+}
+
+render();
+</script>
+
+</body>
+</html>
